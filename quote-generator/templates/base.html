@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Home{% endblock %} · Quote Generator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="{{ url_for('home') }}">&#10077; Quote Generator</a>
+    <nav aria-label="Main">
+      {% for endpoint, label in [('home', 'Home'), ('favorites_page', 'Favorites'), ('categories_page', 'Categories'), ('about_page', 'About')] %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>Quotes from <a href="https://dummyjson.com/docs/quotes" target="_blank" rel="noopener">DummyJSON</a></footer>
+<script>const CATEGORY_INFO = {{ category_info|tojson }};</script>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

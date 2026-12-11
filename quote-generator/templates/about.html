@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About</h1>
+<p>Quote Generator shows a random quote with its author, keeps a history of every quote you have seen, and lets you save your favorites.</p>
+
+<h2>What you can do</h2>
+<ul class="plain">
+  <li><strong>Get a quote.</strong> Press <em>Next quote</em> for another one.</li>
+  <li><strong>Copy or share.</strong> Copy a quote to the clipboard, or share it with friends.</li>
+  <li><strong>Save favorites.</strong> Tap <em>Favorite</em>; your list is on the Favorites page.</li>
+  <li><strong>Choose a category.</strong> Motivation, Success, Love, Life, Friendship, Happiness, Education or Inspiration.</li>
+  <li><strong>Use any device.</strong> The layout adapts to phones, tablets and desktops.</li>
+</ul>
+
+<h2>How it works</h2>
+<ul class="plain">
+  <li>The browser talks only to this app's Flask server. The server asks the quotes API for quotes, with a timeout, and saves them in SQLite.</li>
+  <li>The same quote is never saved twice, in the history or in your favorites.</li>
+  <li>The quotes API has no categories, so the app sorts quotes into categories by looking for related words (for example &ldquo;friend&rdquo; or &ldquo;trust&rdquo; for Friendship). A quote can fit more than one category, and some matches are approximate.</li>
+  <li>If the quotes API is down, you get a friendly message and the rest of the app keeps working.</li>
+</ul>
+
+<h2>Credits</h2>
+<p>Quotes come from <a href="https://dummyjson.com/docs/quotes" target="_blank" rel="noopener">DummyJSON</a>. Built with Python, Flask, SQLite and plain JavaScript.</p>
+{% endblock %}

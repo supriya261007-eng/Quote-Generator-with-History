@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Quote Generator</h1>
+<div class="toolbar">
+  <label for="category">Category</label>
+  <select id="category">
+    <option value="">Any category</option>
+    {% for c in categories %}<option value="{{ c.key }}">{{ c.emoji }} {{ c.label }}</option>{% endfor %}
+  </select>
+  <button id="next" class="btn" type="button">Next quote</button>
+</div>
+<div id="quote-holder" aria-live="polite"><p class="muted">Loading a quote&hellip;</p></div>
+<p id="message" role="status"></p>
+<h2>Last 10 quotes</h2>
+<ol id="history" class="history"></ol>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='home.js') }}"></script>{% endblock %}

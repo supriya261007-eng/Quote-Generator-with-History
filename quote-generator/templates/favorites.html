@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Favorites{% endblock %}
+{% block content %}
+<h1>Favorite quotes</h1>
+<p id="count" class="muted">Loading&hellip;</p>
+<p id="message" role="status"></p>
+<div id="favorites"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='favorites.js') }}"></script>{% endblock %}

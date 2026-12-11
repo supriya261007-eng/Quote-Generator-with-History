@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<h1>Categories</h1>
+<p class="muted">Pick a topic and get a quote about it.</p>
+<div class="grid">
+  {% for c in categories %}
+  <a class="cat-card" href="{{ url_for('home', category=c.key) }}">
+    <span class="emoji" aria-hidden="true">{{ c.emoji }}</span>
+    <strong>{{ c.label }}</strong>
+    <small>{{ c.description }}</small>
+  </a>
+  {% endfor %}
+</div>
+<p><a href="{{ url_for('home') }}">Or get a quote from any category &rarr;</a></p>
+{% endblock %}
